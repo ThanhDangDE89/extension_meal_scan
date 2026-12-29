@@ -1,0 +1,56 @@
+# Báo cơm - Quét màn hình Base
+
+Extension Chrome cho HR: đọc bảng phân ca trên Base Schedule và danh sách đơn nghỉ trên Base Timeoff đang mở, rồi tạo file Excel suất ăn theo tháng.
+
+**[Tải bản mới nhất (bao-com.zip)](https://github.com/ThanhDangDE89/meal_scan/releases/latest/download/bao-com.zip)**
+
+## Cài đặt
+Cần Chrome 116 trở lên.
+
+1. Tải `bao-com.zip`, bấm chuột phải vào file > **Extract All** (Giải nén tất cả).
+2. Chuyển thư mục `bao-com` vào nơi cố định, ví dụ `Documents`. Không xoá hay dời thư mục này sau khi cài, vì Chrome chạy extension từ đó.
+3. Mở Chrome, gõ `chrome://extensions` vào thanh địa chỉ.
+4. Bật **Chế độ dành cho nhà phát triển** (Developer mode) ở góc trên bên phải.
+5. Bấm **Tải tiện ích đã giải nén** (Load unpacked), chọn thư mục `bao-com` có chứa file `manifest.json`.
+
+   ![Vị trí công tắc và nút tải tiện ích](anh/cai-1-nap-tien-ich.png)
+6. Bấm biểu tượng mảnh ghép trên thanh công cụ Chrome, ghim **Báo cơm**.
+7. Tải lại các tab Base đang mở.
+
+## Cách dùng
+Bấm biểu tượng Báo cơm, bảng điều khiển mở cạnh trang Base.
+
+**1. Bảng phân ca.** Mở Base Schedule, chọn bộ phận, chu kỳ, dạng bảng và "Phân theo nhân sự". Bấm **Xác định bảng phân ca**, kiểm tra vùng được khoanh và tên bộ phận, rồi bấm **Lấy dữ liệu**. Làm lại cho từng bộ phận. Chu kỳ 21 - 20 cần quét hai chu kỳ mới đủ một tháng.
+
+![Khoanh vùng bảng phân ca](anh/dung-1-phan-ca.png)
+
+**2. Đơn nghỉ.** Mở Base Timeoff, tab Danh sách. Bấm **Xác định bảng đơn nghỉ** rồi **Lấy dữ liệu**. Extension tự chuyển và đọc hết các trang, bạn giữ nguyên tab trong lúc đọc.
+
+![Khoanh vùng danh sách đơn nghỉ](anh/dung-2-don-nghi.png)
+
+**3. File Excel.** Chọn tháng, xem các ngày còn thiếu và đơn cần kiểm tra, rồi bấm **Xuất Excel**. File nằm ở `Downloads/Suat an`. Xuất lại cùng tháng sẽ ghi đè file cũ.
+
+![Số suất trước khi xuất](anh/dung-3-so-suat.png)
+
+*Ảnh dùng dữ liệu minh hoạ.*
+
+## Cập nhật
+1. Tải `bao-com.zip` mới và giải nén.
+2. Chép đè nội dung vào đúng thư mục `bao-com` cũ.
+3. Vào `chrome://extensions`, bấm nút tải lại trên thẻ Báo cơm. Dữ liệu đã quét vẫn còn.
+
+   ![Nút tải lại](anh/cai-2-tai-lai.png)
+
+Số phiên bản nằm ở cuối bảng điều khiển.
+
+## Lỗi thường gặp
+| Hiện tượng | Cách xử lý |
+|---|---|
+| Chrome báo thiếu file manifest | Chọn lại đúng thư mục `bao-com` có `manifest.json` ngay bên trong |
+| Không bật được chế độ dành cho nhà phát triển | Máy do công ty quản lý đang chặn, liên hệ bộ phận IT |
+| Extension biến mất hoặc báo lỗi | Thư mục `bao-com` đã bị xoá hoặc dời, làm lại từ bước 5 |
+| Không thấy bảng trên tab này | Kiểm tra trang đang mở là `schedule.base.vn` hoặc `timeoff.base.vn`, tải lại trang rồi thử lại |
+| Chưa lưu được file | Đóng file Excel đang mở rồi xuất lại |
+
+## Dữ liệu
+Extension chỉ chạy trên `schedule.base.vn` và `timeoff.base.vn`. Dữ liệu lưu trên máy của bạn, không gửi đi nơi khác. Gỡ extension sẽ xoá dữ liệu đã quét; file Excel đã xuất vẫn còn.
