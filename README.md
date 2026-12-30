@@ -1,6 +1,6 @@
 # Báo cơm - Quét màn hình Base
 
-Extension Chrome cho HR: đọc bảng phân ca, đơn nghỉ và đơn làm thêm trên Base Schedule và Base Timeoff, rồi tạo file Excel suất ăn theo ngày.
+Extension Chrome cho HR: đọc bảng phân ca, đơn nghỉ và đơn làm thêm trên Base Schedule và Base Timeoff, rồi tạo file Excel suất ăn cho khoảng ngày bạn chọn.
 
 **[Tải bản mới nhất (bao-com.zip)](https://github.com/ThanhDangDE89/extension_meal_scan/releases/latest/download/bao-com.zip)**
 
@@ -18,19 +18,28 @@ Cần Chrome 116 trở lên.
 7. Tải lại các tab Base đang mở.
 
 ## Cách dùng
-Bấm biểu tượng Báo cơm, bảng điều khiển mở cạnh trang Base.
+Đăng nhập Base, rồi bấm biểu tượng Báo cơm. Bảng điều khiển mở ở cạnh phải trình duyệt.
 
-**1. Bảng phân ca.** Mở Base Schedule, chọn bộ phận, dạng bảng và "Phân theo nhân sự". Chọn thời gian ở phía trên bảng: chế độ **Tuần** hoặc **Tháng**, rồi bấm ô ngày để chọn ngày cần báo cơm. Bấm **Xác định bảng phân ca**, kiểm tra vùng được khoanh và tên bộ phận, rồi bấm **Lấy dữ liệu**. Bộ phận trên 30 người được Base chia thành nhiều trang, extension tự chuyển và đọc hết. Làm lại cho từng bộ phận.
+**1. Chọn ngày và lịch.** Chọn **Từ ngày**, **Đến ngày** và tick các lịch cần lấy, có nút **Chọn tất cả** và **Bỏ chọn tất cả**. Lần đầu dùng, nếu chưa thấy danh sách lịch thì bấm **Tải danh sách lịch**. Extension nhớ các lịch bạn đã bỏ chọn.
 
-![Khoanh vùng bảng phân ca](anh/dung-1-phan-ca.png)
+![Chọn ngày và lịch](anh/dung-1-chon-ngay-lich.png)
 
-**2. Đơn nghỉ và làm thêm.** Kiểm tra ngày rồi bấm **Lấy đơn**. Extension tự mở Base Timeoff, Xin nghỉ và Làm thêm trong một tab riêng, đọc xong tự đóng. Bạn không cần lọc trước. Nếu không tự lấy được, mở Base Timeoff, tab Danh sách, rồi dùng mục **Đọc từ trang Timeoff đang mở**; cách này không có đơn làm thêm.
+| Bạn chọn | Khoảng ngày được lấy |
+|---|---|
+| Không chọn ngày | Tuần này, từ thứ Hai đến Chủ nhật |
+| Chỉ chọn Từ ngày | Từ ngày đó đến Chủ nhật của tuần đó |
+| Chỉ chọn Đến ngày | Từ thứ Hai của tuần đó đến ngày đó |
+| Cả hai ô | Đúng khoảng đã chọn, tối đa 30 ngày. Lấy một ngày thì chọn hai ô cùng ngày |
 
-![Tự lấy đơn nghỉ và làm thêm](anh/dung-2-don-nghi.png)
+**2. Xác nhận.** Bấm **Xác nhận và lấy dữ liệu**. Extension mở một tab riêng, lần lượt đọc bảng phân ca của từng lịch, đơn nghỉ và đơn làm thêm trong khoảng ngày đã chọn, đọc xong tự đóng tab. Trong lúc chạy, bạn giữ nguyên tab đó và bảng điều khiển. Lấy 15 lịch trong một tuần mất khoảng 2 đến 3 phút. Muốn ngừng thì bấm **Dừng**.
 
-**3. File Excel.** Xem số suất và các mục cần kiểm tra, rồi bấm **Xuất Excel**. Mỗi ngày một file trong `Downloads/Suat an`. Xuất lại cùng ngày sẽ ghi đè file cũ.
+![Extension đang tự lấy dữ liệu](anh/dung-2-tu-lay.png)
 
-![Số suất trước khi xuất](anh/dung-3-so-suat.png)
+**3. File Excel.** Nếu đã lấy đủ và không có gì cần kiểm tra, file tự lưu vào `Downloads/Suat an`. Nếu có cảnh báo, bạn xem mục **Kiểm tra dữ liệu** rồi bấm **Xuất Excel**. Cả khoảng ngày nằm trong một file, mỗi ngày một cột. Xuất lại cùng khoảng ngày sẽ ghi đè file cũ.
+
+![Số suất và file đã tự xuất](anh/dung-3-so-suat.png)
+
+![File Excel](anh/dung-4-file-excel.png)
 
 *Ảnh dùng dữ liệu minh hoạ.*
 
@@ -59,8 +68,11 @@ Số phiên bản nằm ở cuối bảng điều khiển.
 | Không bật được chế độ dành cho nhà phát triển | Máy do công ty quản lý đang chặn, liên hệ bộ phận IT |
 | Biểu tượng Báo cơm biến mất, thẻ extension bị tắt | Vào `chrome://extensions`, bật lại chế độ dành cho nhà phát triển, rồi bật công tắc trên thẻ Báo cơm |
 | Extension biến mất hoặc báo lỗi | Thư mục `bao-com` đã bị xoá hoặc dời, làm lại từ bước 5 |
-| Không thấy bảng trên tab này | Kiểm tra trang đang mở là `schedule.base.vn` hoặc `timeoff.base.vn`, tải lại trang rồi thử lại |
-| Chưa đọc được trang Xin nghỉ, Làm thêm hoặc Timeoff | Kiểm tra đã đăng nhập Base và có quyền xem trang đó, rồi bấm **Lấy đơn** lại |
+| Quét tay báo không thấy bảng | Kiểm tra trang đang mở là `schedule.base.vn` hoặc `timeoff.base.vn`, tải lại trang rồi thử lại |
+| Chưa đọc được trang nào đó của Base | Kiểm tra đã đăng nhập Base và có quyền xem trang đó, rồi bấm **Xác nhận và lấy dữ liệu** lại |
+| Báo "Chưa lấy đủ" | Bấm **Lấy lại phần còn thiếu**. Vẫn thiếu thì mở mục **Quét tay trên tab đang mở** |
+| Lấy xong nhưng không tự xuất file | Có mục cần kiểm tra. Xem xong thì bấm **Xuất Excel** |
+| Luôn báo một lịch chưa có ca nào | Lịch đó chưa xếp ca trên Base. Nếu không dùng lịch này thì bỏ tick |
 | Chưa lưu được file | Đóng file Excel đang mở rồi xuất lại |
 
 ## Dữ liệu
